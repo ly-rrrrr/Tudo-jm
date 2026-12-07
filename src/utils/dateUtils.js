@@ -1,3 +1,5 @@
+const WEEKDAYS_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
 export function today() {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
@@ -20,17 +22,13 @@ export function daysInMonth(year, month) {
   return new Date(year, month + 1, 0).getDate();
 }
 
-export function firstDayOfMonth(year, month, firstDayOfWeek = 0) {
+export function firstDayOfMonth(year, month, firstDayOfWeek = 1) {
   let dow = new Date(year, month, 1).getDay();
   dow = (dow - firstDayOfWeek + 7) % 7;
   return dow;
 }
 
-let _gridCache = null;
-
-export function getMonthGrid(year, month, firstDayOfWeek = 0) {
-  const cacheKey = `${year}-${month}-${firstDayOfWeek}`;
-  if (_gridCache && _gridCache.key === cacheKey) return _gridCache.grid;
+export function getMonthGrid(year, month, firstDayOfWeek = 1) {
   const totalDays = daysInMonth(year, month);
   const startOffset = firstDayOfMonth(year, month, firstDayOfWeek);
   const todayStr = toDateStr(today());
@@ -43,85 +41,50 @@ export function getMonthGrid(year, month, firstDayOfWeek = 0) {
   for (let i = startOffset - 1; i >= 0; i--) {
     const day = prevDays - i;
     const date = new Date(prevYear, prevMonth, day);
+    const dateStr = toDateStr(date);
     cells.push({
       date,
-      dateStr: toDateStr(date),
+      dateStr,
       day,
       isCurrentMonth: false,
-      isToday: toDateStr(date) === todayStr,
+      isToday: dateStr === todayStr,
     });
   }
 
   for (let day = 1; day <= totalDays; day++) {
     const date = new Date(year, month, day);
+    const dateStr = toDateStr(date);
     cells.push({
       date,
-      dateStr: toDateStr(date),
+      dateStr,
       day,
       isCurrentMonth: true,
-      isToday: toDateStr(date) === todayStr,
+      isToday: dateStr === todayStr,
     });
   }
 
-  const remaining = 42 - cells.length;
+  const targetCount = cells.length <= 35 ? 35 : 42;
+  const remaining = targetCount - cells.length;
   const nextMonth = month === 11 ? 0 : month + 1;
   const nextYear = month === 11 ? year + 1 : year;
   for (let day = 1; day <= remaining; day++) {
     const date = new Date(nextYear, nextMonth, day);
+    const dateStr = toDateStr(date);
     cells.push({
       date,
-      dateStr: toDateStr(date),
+      dateStr,
       day,
       isCurrentMonth: false,
-      isToday: toDateStr(date) === todayStr,
+      isToday: dateStr === todayStr,
     });
   }
 
-  _gridCache = { key: cacheKey, grid: cells };
   return cells;
-}
-
-export function getWeekRange(date, firstDayOfWeek = 0) {
-  const d = new Date(date);
-  const day = d.getDay();
-  const diff = (day - firstDayOfWeek + 7) % 7;
-  const start = new Date(d);
-  start.setDate(d.getDate() - diff);
-  start.setHours(0, 0, 0, 0);
-
-  const days = [];
-  for (let i = 0; i < 7; i++) {
-    const cur = new Date(start);
-    cur.setDate(start.getDate() + i);
-    days.push({
-      date: cur,
-      dateStr: toDateStr(cur),
-      day: cur.getDate(),
-      dayName: cur.toLocaleDateString('en-US', { weekday: 'short' }),
-      isToday: toDateStr(cur) === toDateStr(today()),
-    });
-  }
-  return days;
-}
-
-export function formatMonthYear(date) {
-  return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-}
-
-export function formatDateShort(dateStr) {
-  const d = parseDateStr(dateStr);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', weekday: 'short' });
 }
 
 export function addMonths(date, n) {
   const d = new Date(date);
   d.setMonth(d.getMonth() + n);
-  return d;
-}
-
-export function addWeeks(date, n) {
-  const d = new Date(date);
-  d.setDate(d.getDate() + n * 7);
   return d;
 }
 
@@ -131,6 +94,43 @@ export function addDays(date, n) {
   return d;
 }
 
-export function isSameDay(d1, d2) {
-  return toDateStr(d1) === toDateStr(d2);
+export function isTodayStr(dateStr) {
+  return dateStr === toDateStr(today());
+}
+
+export function getRelativeBadge(dateStr) {
+  const t = today();
+  const todayStr = toDateStr(t);
+  if (dateStr === todayStr) return '今天';
+  if (dateStr === toDateStr(addDays(t, 1))) return '明天';
+  if (dateStr === toDateStr(addDays(t, -1))) return '昨天';
+  return '';
+}
+
+export function formatHeaderDate(dateStr) {
+  const d = parseDateStr(dateStr);
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  const wd = WEEKDAYS_ZH[d.getDay()];
+  return `${m}月${day}日 ${wd}`;
+}
+
+export function formatMonthYearZh(date) {
+  return `${date.getFullYear()}年${date.getMonth() + 1}月`;
+}
+
+export function formatShortDateZh(dateStr) {
+  const rel = getRelativeBadge(dateStr);
+  if (rel) return rel;
+  const d = parseDateStr(dateStr);
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+
+export function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 6) return '夜深啦，注意休息';
+  if (h < 11) return '早安，开启轻快一天';
+  if (h < 14) return '午安，记得补充能量';
+  if (h < 18) return '下午好，专注当下小事';
+  return '晚上好，温柔收尾今天';
 }

@@ -1,0 +1,184 @@
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 8px;
+  gap: 6px;
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.titlebar:active {
+  cursor: grabbing;
+}
+
+.titlebar.mini {
+  padding: 9px 12px 6px;
+}
+
+.titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nav-arrow-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all 160ms var(--ease-smooth);
+}
+
+.nav-arrow-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.date-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  transition: background 160ms var(--ease-smooth);
+}
+
+.date-trigger-btn:hover,
+.date-trigger-btn.active {
+  background: var(--bg-subtle);
+}
+
+.date-text {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.date-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.date-badge.today {
+  background: var(--peach-100);
+  color: var(--peach-600);
+}
+
+.back-today-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-100);
+  color: var(--peach-600);
+  margin-left: 2px;
+  transition: transform 160ms var(--ease-spring), background 160ms;
+}
+
+.back-today-chip:hover {
+  background: var(--peach-200);
+  transform: scale(1.04);
+}
+
+.titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-light);
+  margin-right: 3px;
+  transition: all 240ms var(--ease-smooth);
+}
+
+.progress-pill.all-done {
+  background: var(--matcha-bg);
+  border-color: rgba(76, 195, 138, 0.25);
+  animation: gentlePulse 0.45s var(--ease-spring);
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  stroke: rgba(168, 136, 112, 0.16);
+}
+
+.progress-ring-fill {
+  stroke: var(--peach-500);
+  transition: stroke-dashoffset 360ms var(--ease-smooth), stroke 250ms;
+}
+
+.progress-pill.all-done .progress-ring-fill {
+  stroke: var(--matcha);
+}
+
+.progress-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.progress-pill.all-done .progress-count {
+  color: #2D9A69;
+}
+
+.icon-tool-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 160ms var(--ease-spring);
+}
+
+.icon-tool-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.icon-tool-btn.active {
+  background: var(--peach-100);
+  color: var(--peach-600);
+}
+
+.pin-btn svg {
+  transition: transform 200ms var(--ease-spring);
+}
+
+.pin-btn.pinned {
+  background: var(--peach-100);
+  color: var(--peach-600);
+}
+
+.pin-btn.pinned svg {
+  transform: rotate(-28deg);
+}
+
+.close-btn:hover {
+  background: var(--strawberry-bg);
+  color: var(--strawberry);
+}

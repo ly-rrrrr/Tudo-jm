@@ -1,0 +1,183 @@
+.popover-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(90, 68, 52, 0.06);
+}
+
+.mini-cal-card {
+  position: absolute;
+  top: 46px;
+  left: 14px;
+  right: 14px;
+  padding: 12px 13px;
+  background: rgba(255, 253, 250, 0.98);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-medium);
+  border-radius: 18px;
+  box-shadow: var(--shadow-popover);
+  animation: popIn 180ms var(--ease-spring);
+}
+
+.mini-cal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mini-cal-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.cal-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-step-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.cal-today-btn {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-100);
+  color: var(--peach-600);
+}
+
+.cal-today-btn:hover {
+  background: var(--peach-200);
+}
+
+.mini-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-day-btn {
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--text-main);
+  transition: background 140ms, transform 140ms var(--ease-spring);
+}
+
+.cal-day-btn:hover {
+  background: var(--bg-hover);
+}
+
+.cal-day-btn.muted {
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.cal-day-btn.today {
+  font-weight: 700;
+  color: var(--peach-600);
+  background: rgba(255, 133, 119, 0.1);
+}
+
+.cal-day-btn.selected {
+  background: var(--peach-gradient);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(255, 125, 115, 0.32);
+}
+
+.cal-day-num {
+  line-height: 1.1;
+}
+
+.cal-day-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 4px;
+}
+
+.cal-day-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+.dot-todo {
+  background: var(--peach-500);
+}
+.dot-done {
+  background: var(--matcha);
+}
+.dot-note {
+  background: var(--blueberry);
+}
+
+.cal-day-btn.selected .cal-day-dots i {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.mini-cal-recent {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recent-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.recent-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.recent-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+}
+
+.recent-chip:hover,
+.recent-chip.active {
+  background: var(--peach-100);
+  color: var(--peach-600);
+}

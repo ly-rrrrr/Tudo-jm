@@ -1,54 +1,59 @@
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  min-height: 100vh;
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
   overflow: hidden;
+  user-select: none;
 }
 
-img, svg {
-  display: block;
-  max-width: 100%;
+#app {
+  width: 100%;
+  height: 100%;
 }
 
-button, input, select, textarea {
-  font: inherit;
+input, textarea, button {
+  font-family: inherit;
+  font-size: inherit;
   color: inherit;
+  border: none;
+  outline: none;
+  background: none;
 }
 
 button {
   cursor: pointer;
-  border: none;
-  background: none;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+input, textarea {
+  user-select: text;
 }
 
-ul, ol {
-  list-style: none;
+/* Soft slim scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  line-height: 1.3;
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-:focus-visible {
-  outline: 2px solid var(--cyan-primary);
-  outline-offset: 2px;
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 136, 112, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 136, 112, 0.38);
 }

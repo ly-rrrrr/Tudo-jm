@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#080810"/>
-  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-size="36" font-weight="700" fill="#00e5ff" filter="url(#glow)">T</text>
   <defs>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="1.5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <linearGradient id="peach" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB38A"/>
+      <stop offset="100%" stop-color="#FF7E79"/>
+    </linearGradient>
   </defs>
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#peach)"/>
+  <path d="M21 33.5L28.5 41L43.5 24.5" fill="none" stroke="#FFFDF9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="46" cy="17" r="3" fill="#FFF3B0"/>
 </svg>

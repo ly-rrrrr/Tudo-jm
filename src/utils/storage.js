@@ -48,3 +48,13 @@ export function loadSettings() {
 export function saveSettings(settings) {
   write('tudo_settings', { version: STORAGE_VERSION, settings });
 }
+
+export function loadUIState() {
+  const data = read('tudo_uistate');
+  if (!data || data.version !== STORAGE_VERSION) return null;
+  return data.state || null;
+}
+
+export function saveUIState(state) {
+  write('tudo_uistate', { version: STORAGE_VERSION, state });
+}

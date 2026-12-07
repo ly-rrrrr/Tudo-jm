@@ -1,0 +1,216 @@
+.sweet-task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 13px;
+  box-shadow: 0 1px 4px rgba(140, 105, 80, 0.04);
+  transition: transform 160ms var(--ease-smooth), box-shadow 160ms var(--ease-smooth), background 180ms, opacity 220ms;
+  animation: taskSlideIn 200ms var(--ease-smooth);
+}
+
+.sweet-task-item:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-medium);
+}
+
+.sweet-task-item.compact {
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F3 100%);
+}
+
+.sweet-task-item.is-done {
+  background: rgba(251, 245, 238, 0.65);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.checkbox-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sweet-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 2px solid var(--apricot);
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  transition: all 180ms var(--ease-spring);
+}
+
+.sweet-task-item.prio-high .sweet-checkbox {
+  border-color: var(--strawberry);
+}
+
+.sweet-task-item.prio-medium .sweet-checkbox {
+  border-color: var(--apricot);
+}
+
+.sweet-task-item.prio-low .sweet-checkbox {
+  border-color: var(--matcha);
+}
+
+.sweet-checkbox:hover {
+  transform: scale(1.1);
+  background: var(--peach-100);
+}
+
+.sweet-task-item.is-done .sweet-checkbox {
+  background: var(--matcha);
+  border-color: var(--matcha);
+}
+
+.sweet-checkbox.popping {
+  animation: checkPop 360ms var(--ease-spring);
+}
+
+.confetti-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confetti-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: confettiBurst 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sweet-task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sweet-task-text-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  cursor: text;
+}
+
+.sweet-time-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--peach-100);
+  color: var(--peach-600);
+  flex-shrink: 0;
+}
+
+.sweet-task-item.is-done .sweet-time-tag {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.sweet-task-title {
+  position: relative;
+  font-size: 13.5px;
+  color: var(--text-main);
+  line-height: 1.42;
+  word-break: break-word;
+  transition: color 220ms var(--ease-smooth);
+}
+
+.sweet-task-item.compact .sweet-task-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sweet-task-item.is-done .sweet-task-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(179, 164, 154, 0.75);
+  text-decoration-thickness: 1.5px;
+}
+
+.sweet-task-edit-input {
+  width: 100%;
+  font-size: 13.5px;
+  color: var(--text-main);
+  background: var(--bg-soft);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-focus);
+}
+
+.sweet-task-tail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-more-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--peach-600);
+  background: var(--peach-100);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.prio-bean {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transition: transform 160ms var(--ease-spring);
+}
+
+.prio-bean:hover {
+  transform: scale(1.35);
+}
+
+.prio-bean.prio-high {
+  background: var(--strawberry);
+  box-shadow: 0 0 0 3px var(--strawberry-bg);
+}
+
+.prio-bean.prio-medium {
+  background: var(--apricot);
+  box-shadow: 0 0 0 3px var(--apricot-bg);
+}
+
+.prio-bean.prio-low {
+  background: var(--matcha);
+  box-shadow: 0 0 0 3px var(--matcha-bg);
+}
+
+.sweet-del-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 140ms, background 140ms, color 140ms;
+}
+
+.sweet-task-item:hover .sweet-del-btn {
+  opacity: 1;
+}
+
+.sweet-del-btn:hover {
+  background: var(--strawberry-bg);
+  color: var(--strawberry);
+}

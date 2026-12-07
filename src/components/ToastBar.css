@@ -1,0 +1,32 @@
+.sweet-toast {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(59, 49, 43, 0.92);
+  backdrop-filter: blur(8px);
+  color: #FFFDFB;
+  font-size: 12px;
+  box-shadow: 0 6px 18px rgba(59, 49, 43, 0.22);
+  white-space: nowrap;
+  animation: slideUpToast 200ms var(--ease-spring);
+}
+
+.toast-undo-btn {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFB39E;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+
+.toast-undo-btn:hover {
+  color: #FFD1C4;
+  text-decoration: underline;
+}
