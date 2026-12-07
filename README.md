@@ -1,36 +1,131 @@
-<p align="right"><sub><a href="README_zh.md">中文说明</a></sub></p>
+<div align="center">
 
-<h1 align="center">Tudo 2.0 — Light & Sweet PC Todo + Sticky Note</h1>
+<img src="public/favicon.svg" width="60" height="60" alt="Tudo Logo" />
 
-<p align="center">
-  <b>Frameless Desktop Widget</b> · Global Hotkey Wakeup · Warm Cream Aesthetic · Inline Todo & Scratchpad
-</p>
+# Tudo
 
-<p align="center">
-  <sub>Preact + Tauri v2 · ~17 KB gzipped · MIT · 100% Local</sub>
-</p>
+**A Light & Sweet Frameless Desktop Todo + Sticky Note Widget for PC**
+
+Global Hotkey Wakeup · Zero-Modal Quick Capture · Pin & Compact Mini Mode · Warm Cream Aesthetic
+
+[![Platform](https://img.shields.io/badge/Platform-Windows-FF8577?style=flat-square)](src-tauri)
+[![Stack](https://img.shields.io/badge/Tauri_v2-Preact-FFA94D?style=flat-square)](package.json)
+[![Bundle](https://img.shields.io/badge/JS_Bundle-~17_KB_gzip-4CC38A?style=flat-square)](vite.config.js)
+[![Storage](https://img.shields.io/badge/Data-100%25_Local-9775FA?style=flat-square)](#privacy--backup)
+[![License](https://img.shields.io/badge/License-MIT-8C7E74?style=flat-square)](LICENSE)
+
+**English** · [**简体中文**](README_zh.md)
+
+</div>
 
 ---
 
-### Highlights
+## At a Glance
 
-- **Instant Floating Widget (`Ctrl + Shift + T`)**: Frameless rounded card that pops up and focuses the quick input immediately with zero reload flash.
-- **Zero-Mouse Quick Capture**: Type and press `Enter`. Supports natural prefixes like `14:30 Design sync` and `!!` for high priority.
-- **Pin on Top & Compact Mini Mode**: Pin (`Ctrl + P`) to keep Tudo floating beside your editor, and collapse (`Ctrl + M`) into a sleek mini focus bar.
-- **Joyful Micro-Interactions**: Springy checkboxes, macaron confetti bursts, and a live progress ring in the titlebar.
-- **Gentle Rollover**: Roll over unfinished tasks from earlier days to today in one click — no harsh red warning banners.
-- **Sweet Sticky Note**: Built-in dotted cream scratchpad with 3 height modes, smart bullet continuation, and 1-click "convert selection to task".
-- **Mini Calendar & 1-Click Backup**: Track daily footprints with pastel dots and export/restore JSON backups effortlessly.
+<table>
+  <tr>
+    <td width="300" align="center" valign="middle">
+      <img src="docs/preview.jpg" width="276" alt="Tudo Desktop Widget Preview" />
+      <br />
+      <sub>Frameless rounded widget floating on desktop</sub>
+    </td>
+    <td valign="top">
 
-### Quick Start
+### ⚡ 3-Second Workflow
+
+1. **Instant Summon**: Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> anywhere to pop Tudo to the front with the input focused (press again to hide back to tray).
+2. **Type & Enter (Zero Popups)**: Capture tasks inline with natural shorthand:
+   - `Write paper` → Standard **Daily** task
+   - `14:30 Lab sync` → Extracts a **`14:30`** time badge automatically
+   - `Submit final draft !!` → Marks as strawberry **High** priority
+   - `Grab coffee ~` → Marks as matcha **Low** priority
+3. **Pin Beside Your Work**: Press <kbd>Ctrl</kbd> + <kbd>P</kbd> to pin on top, and <kbd>Ctrl</kbd> + <kbd>M</kbd> to collapse into a **single-line Mini Focus Bar**.
+4. **Always-There Sticky Note**: Shows a clean one-line summary when folded (e.g., `VideoSeg-O3` at the bottom), or expands into a dotted cream scratchpad.
+
+    </td>
+  </tr>
+</table>
+
+---
+
+## Quick Input Examples & Micro-Interactions
+
+Everything happens inline without form modals or confirmation popups:
+
+| Action / What You Type | What Tudo Does Automatically |
+| :--- | :--- |
+| `Draft section 3` + <kbd>Enter</kbd> | Adds a warm apricot **Daily** task and keeps the input focused |
+| `15:00 API review` + <kbd>Enter</kbd> | Parses leading time into a **`15:00`** pill + clean title `API review` |
+| `09:30-11:00 Sprint retro` + <kbd>Enter</kbd> | Parses time range into a **`09:30-11:00`** pill |
+| Append or prefix `!!` (e.g., `Send report !!`) | Sets priority to **Important (Strawberry Pink)** |
+| Append or prefix `~` (e.g., `Clean desk ~`) | Sets priority to **Relaxed (Matcha Green)** |
+| **Click** any task's title text | Edits title right in place (<kbd>Enter</kbd> to save, <kbd>Esc</kbd> to cancel) |
+| **Click** the pastel dot on a task | Cycles priority inline: `Daily 🍑` → `Important 🍓` → `Relaxed 🍵` |
+| **Check** a task's rounded box | Springy pop animation + macaron confetti burst + live SVG progress ring update |
+| **Select text** inside the Sticky Note | Reveals a **`+ Convert to Task`** chip to turn scratchpad lines into todos |
+| Press <kbd>Enter</kbd> after `- idea` in Sticky Note | Auto-continues `- ` bullets on the next line (press again on empty bullet to exit) |
+
+---
+
+## Three Companion Modes
+
+| Mode | Best For | Highlights |
+| :--- | :--- | :--- |
+| **Standard Dual View**<br>(`396×584` default) | Morning planning, daily checklist + scratchpad | Tasks on top + 3-state Sticky Note (Collapsed / Split / Maximized) below |
+| **Compact Mini Bar**<br>(<kbd>Ctrl</kbd> + <kbd>M</kbd>) | Coding, writing papers, or meetings | Shrinks to a `192px` floating bar showing **only your #1 next focus task** + quick input |
+| **Gentle Rollover & Mini Calendar**<br>(Click header date) | Starting fresh the next day | No harsh red overdue warnings — roll over unfinished tasks from earlier days in one click (`✨ Roll over to Today`), or browse past footprints via pastel calendar dots |
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> | **Summon / Hide Tudo globally** (auto-falls back to <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> if occupied) |
+| <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>N</kbd> | Focus the top quick-capture input |
+| <kbd>Ctrl</kbd> + <kbd>P</kbd> | Toggle **Always on Top (Pin)** |
+| <kbd>Ctrl</kbd> + <kbd>M</kbd> | Toggle **Compact Mini Mode** |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Undo last delete, clear, or rollover |
+| <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Previous / Next day |
+| <kbd>Alt</kbd> + <kbd>T</kbd> | Jump back to Today |
+| <kbd>Esc</kbd> | Close calendar / preferences popover, or clear current input |
+
+---
+
+## Quick Start
+
+> Prerequisites: [Node.js](https://nodejs.org/) (v18+); [Rust](https://rustup.rs/) + WebView2 (pre-installed on Win 10/11) for the native desktop app.
+
+### 1. Run Native Desktop Floating Widget
 
 ```bash
-npm install           # Install dependencies
-npm run dev           # Preview widget in browser → http://localhost:5173
-npm run tauri:dev     # Run native Tauri floating desktop widget
-npm run tauri:build   # Build production desktop binary
+npm install
+# Double-click start-tudo.bat on Windows, or run:
+npm run tauri:dev
 ```
 
-### License
+### 2. Instant Browser Preview (No Rust required)
 
-MIT — see [LICENSE](LICENSE).
+```bash
+npm install
+npm run dev
+# Visit http://localhost:5173
+```
+
+### 3. Build Standalone `.exe`
+
+```bash
+npm run tauri:build
+```
+The compiled binary is output to `src-tauri/target/release/tudo.exe`. Run `scripts/create-shortcut.ps1` to create a desktop shortcut.
+
+---
+
+## Privacy & Backup
+
+- **100% Local & Offline**: All tasks, notes, and settings stay locally on your machine — no account, no telemetry, no cloud sync required.
+- **1-Click JSON Backup**: Open `⚙️` Preferences in the titlebar to **Export Backup JSON** or **Restore** anytime.
+
+## License
+
+Released under the [MIT License](LICENSE).
